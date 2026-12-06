@@ -9,9 +9,16 @@
   // preset's "majors get a human" to override it for the harness — and its precondition holds
   // here: ci.yaml runs on `pull_request`, so a pull request is reviewed by a build before it
   // merges itself. That is what this repository already did.
+  //
+  // sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's
+  // own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both
+  // of its preconditions were checked on `main` that day: a pull request runs the build, and a
+  // merge to `main` deploys nothing by itself. A rule below the extends that names one of these
+  // artefacts still wins.
   extends: [
     "github>youndie/sborka",
     "github>youndie/sborka:automerge-harness",
+    "github>youndie/sborka:automerge-own",
   ],
 
   // Below the extends, so these win: package rules are concatenated, preset first, and the last
