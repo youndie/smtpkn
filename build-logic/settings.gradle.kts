@@ -28,9 +28,12 @@ dependencyResolutionManagement {
         // classpath would come from one release and the compiler from another, and both would
         // build.
         create("wip") {
-            val pin = file("../gradle/libs.versions.toml").readLines()
-                .first { it.trimStart().startsWith("sborka = ") }
-                .substringAfter('"').substringBefore('"')
+            val pin =
+                file("../gradle/libs.versions.toml")
+                    .readLines()
+                    .first { it.trimStart().startsWith("sborka = ") }
+                    .substringAfter('"')
+                    .substringBefore('"')
             from("io.github.youndie.sborka:catalog:$pin")
         }
     }

@@ -216,7 +216,7 @@ public class ScramMechanism(
                 if (separator <= 0) null else part.substring(0, separator) to part.substring(separator + 1)
             }.toMap()
 
-    /** rfc5802.txt: `=` and `,` are escaped in the user name, since both are message syntax. */
+    /** rfc5802.txt: `=` and the comma are escaped in the user name, since both are message syntax. */
     private fun escapeSaslName(value: String): String = value.replace("=", "=3D").replace(",", "=2C")
 
     private companion object {

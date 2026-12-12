@@ -100,13 +100,19 @@ internal data class SmtpReplyLine(
             }
 
             return when (val separator = line[CODE_LENGTH]) {
-                '-' -> SmtpReplyLine(code, isFinal = false, text = line.substring(CODE_LENGTH + 1))
+                '-' -> {
+                    SmtpReplyLine(code, isFinal = false, text = line.substring(CODE_LENGTH + 1))
+                }
 
-                ' ' -> SmtpReplyLine(code, isFinal = true, text = line.substring(CODE_LENGTH + 1))
+                ' ' -> {
+                    SmtpReplyLine(code, isFinal = true, text = line.substring(CODE_LENGTH + 1))
+                }
 
-                else -> throw SmtpProtocolException(
-                    "Expected a space or a hyphen after the reply code, got '$separator': '$line'",
-                )
+                else -> {
+                    throw SmtpProtocolException(
+                        "Expected a space or a hyphen after the reply code, got '$separator': '$line'",
+                    )
+                }
             }
         }
     }
