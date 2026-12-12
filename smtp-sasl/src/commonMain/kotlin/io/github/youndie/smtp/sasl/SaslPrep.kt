@@ -22,18 +22,26 @@ public object SaslPrep {
         value.forEach { character ->
             when {
                 // rfc3454 B.1: mapped to nothing.
-                character in MAPPED_TO_NOTHING -> Unit
+                character in MAPPED_TO_NOTHING -> {
+                    // Dropped: nothing is appended for it.
+                }
 
                 // rfc3454 C.1.2: non-ASCII space characters become an ordinary space.
-                character in NON_ASCII_SPACES -> result.append(' ')
+                character in NON_ASCII_SPACES -> {
+                    result.append(' ')
+                }
 
                 // rfc3454 C.2.1 and C.2.2: control characters are prohibited. In this protocol
                 // that is not a formality — a CR or LF inside a password writes a new command.
-                character.isProhibitedControl() -> throw SaslException(
-                    "A credential contains a control character (U+${character.code.toString(16).uppercase()})",
-                )
+                character.isProhibitedControl() -> {
+                    throw SaslException(
+                        "A credential contains a control character (U+${character.code.toString(16).uppercase()})",
+                    )
+                }
 
-                else -> result.append(character)
+                else -> {
+                    result.append(character)
+                }
             }
         }
 

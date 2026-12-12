@@ -5,7 +5,7 @@ type: service
 status: active
 module: :smtp-mime
 tech_stack: [Kotlin Multiplatform, kotlinx-datetime]
-targets: [linuxX64, linuxArm64, macosX64, macosArm64, mingwX64, iosArm64, jvm, js, wasmJs]
+targets: [linuxX64, linuxArm64, macosArm64, mingwX64, iosArm64, jvm, js, wasmJs]
 owner: unassigned
 depends_on:
   - smtp-core

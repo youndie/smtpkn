@@ -40,9 +40,12 @@ dependencyResolutionManagement {
         // refuses, and it is the form of drift that still builds.
         create("libs") { from(files("../../gradle/libs.versions.toml")) }
         create("wip") {
-            val pin = file("../../gradle/libs.versions.toml").readLines()
-                .first { it.trimStart().startsWith("sborka = ") }
-                .substringAfter('"').substringBefore('"')
+            val pin =
+                file("../../gradle/libs.versions.toml")
+                    .readLines()
+                    .first { it.trimStart().startsWith("sborka = ") }
+                    .substringAfter('"')
+                    .substringBefore('"')
             from("io.github.youndie.sborka:catalog:$pin")
         }
     }

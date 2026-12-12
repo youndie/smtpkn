@@ -174,12 +174,13 @@ internal class SslEngineConnection(
         "переброс отмены отсюда пропустил бы underlying.close() и оставил сокет незакрытым",
     )
     override suspend fun close() {
-        runCatching {
-            engine.closeOutbound()
-            while (!engine.isOutboundDone) {
-                wrapAndSend(ByteBuffer.allocate(0))
+        val _ =
+            runCatching {
+                engine.closeOutbound()
+                while (!engine.isOutboundDone) {
+                    wrapAndSend(ByteBuffer.allocate(0))
+                }
             }
-        }
         underlying.close()
     }
 
@@ -242,6 +243,11 @@ internal class SslEngineConnection(
 
                 SSLEngineResult.Status.CLOSED -> {
                     return false
+                }
+
+                // SSLEngineResult's constructor refuses a null status, but the Java signature does not say so.
+                null -> {
+                    throw TlsException("TLS unwrap returned no status")
                 }
             }
         }

@@ -28,8 +28,8 @@ kotlin {
 
     // Server platforms next in line. They compile in every gate; their tests run only on a
     // matching host, which nobody here has — see the module documents for what that means.
+    // `macosX64` was here too until Kotlin 2.5 stopped compiling the x64 Apple targets.
     linuxArm64()
-    macosX64()
     mingwX64()
 
     // Apple mobile, compile only. The protocol layer is pure Kotlin and works there, but there is
