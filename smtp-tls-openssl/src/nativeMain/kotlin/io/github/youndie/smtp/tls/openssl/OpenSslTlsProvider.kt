@@ -318,7 +318,7 @@ internal class OpenSslConnection(
     override suspend fun close() {
         if (closed) return
         SSL_shutdown(ssl)
-        runCatching { drainOutgoing() }
+        val _ = runCatching { drainOutgoing() }
         closeResources()
         underlying.close()
     }

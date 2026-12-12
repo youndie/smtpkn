@@ -488,7 +488,7 @@ public class SmtpSession internal constructor(
         "the exchange is being abandoned either way, so a cancellation changes nothing about it",
     )
     private suspend fun cancel() {
-        runCatching { exchangeRaw(SASL_CANCEL, "the reply to a cancelled SASL exchange") }
+        val _ = runCatching { exchangeRaw(SASL_CANCEL, "the reply to a cancelled SASL exchange") }
     }
 
     private suspend fun exchangeRaw(
