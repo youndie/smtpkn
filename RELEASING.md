@@ -71,7 +71,7 @@ Namespace `io.github.youndie` проверяется через GitHub-акка�
 ./gradlew publishAllPublicationsToMavenCentralRepository
 ```
 
-С macOS (даёт `macosX64`, `macosArm64`, `mingwX64`, `iosArm64` и TLS для macOS):
+С macOS (даёт `macosArm64`, `mingwX64`, `iosArm64` и TLS для macOS):
 
 ```bash
 ./gradlew publishAllPublicationsToMavenCentralRepository

@@ -44,7 +44,7 @@ server and end to end against Mailpit and Postfix.
 | `linuxX64` | supported — full suite, TLS and end to end in CI |
 | `jvm` | everything but TLS-through-`SSLEngine` shares the same code and runs in CI; not claimed yet only because nothing has been released |
 | `macosArm64` | the development host: unit tests run in CI, TLS works, no end to end |
-| `linuxArm64`, `macosX64`, `mingwX64`, `iosArm64` | compile in every build; no test has ever been executed on them, and there is no TLS provider for Windows or Apple |
+| `linuxArm64`, `mingwX64`, `iosArm64` | compile in every build; no test has ever been executed on them, and there is no TLS provider for Windows or Apple |
 | `js`, `wasmJs` | `smtp-core`, `smtp-sasl` and `smtp-mime` only — parsing and building a message. There is no TCP socket in a browser and no Node transport yet, so nothing can be sent from there |
 
 Compiling is not the same as working, and this table draws the line where it actually is: a target
