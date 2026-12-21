@@ -75,6 +75,22 @@ SMTP_E2E_HOST=127.0.0.1 ./gradlew :smtp-transport-ktor:jvmTest
 В CI выставлен `SMTP_E2E_REQUIRED=1`, и тогда отсутствие сервера это провал: гейт, который сам
 себя выключает, неотличим от зелёного.
 
+### Мутационное тестирование
+
+Модули с логикой (`smtp.kmp`, `smtp.jvm`, `smtp.kmp.native-host`) подключают конвенцию
+`io.github.youndie.sborka.mutation`: [kaputt](https://github.com/youndie/kaputt) с версией из sborka.
+Пока задачу `mutationTest` не назвали, ничего не инструментируется; названа — мутируются строки,
+изменённые относительно `origin/main`:
+
+```bash
+./gradlew :smtp-client:mutationTest -Pmutation.targets=jvm
+./gradlew :smtp-tls-openssl:mutationTest -Pmutation.targets=macosArm64   # модуль без JVM-таргета
+./gradlew :smtp-core:mutationTest -Pmutation.since=<коммит>              # строки, изменённые с коммита
+```
+
+Тесты TLS и транспорта без поднятого `docker compose` выходят сразу, поэтому их мутанты без стенда
+«выживают, не исполнившись»: такой прогон ничего не говорит о тестах. Выжившие первого прогона — M-120.
+
 ## Стиль
 
 ktlint 1.8.0, подключён как CLI, стиль `ktlint_official`, настройки в
